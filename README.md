@@ -12,7 +12,7 @@ dependencies.
 
 ## Pages
 
-- `/` — organization intro and a Material Notes teaser.
+- `/` — organization statement. It intentionally has no app list.
 - `/apps/` — Material Notes only, with release details when a download exists,
   plus Source and Privacy links.
 - `/about/` — the project, contact channels, and financial support links.
@@ -48,9 +48,9 @@ scripts, the sitemap, and the output size.
 `slug`, `name`, `status: "released"`, `repo`, `tagline`, `android`, `icon`,
 `sourceUrl`, `releasesUrl`, `privacyUrl`, and `pinnedRelease`.
 
-The home teaser needs only `slug`, `name`, `tagline`, and `icon`. The apps page
-maps over released apps and adds release metadata when a download is available,
-plus Source and the per-app privacy link.
+The apps page maps over released apps and adds release metadata when a download
+is available, plus Source and the per-app privacy link. The home page does not
+read this file.
 
 `pinnedRelease` needs `tag`, `publishedAt`, `assetName`, `size`, and `sha256`.
 It is used when GitHub cannot be reached, or when the latest release has no APK

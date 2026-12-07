@@ -1,27 +1,15 @@
-import { esc } from "../components.mjs";
-
 export function homePage(ctx) {
-  const { site, apps } = ctx;
-  const notes = apps.find((app) => app.slug === "notes");
+  const { site } = ctx;
 
   const body = `<section class="intro">
-  <h1>Small, private Android apps.</h1>
-  <p>Offline-first tools built with Kotlin and Compose. No accounts, no tracking, no network.</p>
-</section>
-
-<a class="feature" href="/apps/">
-  <img class="feature-icon" src="${esc(notes.icon)}" alt="" width="48" height="48">
-  <span class="feature-body">
-    <span class="feature-name">${esc(notes.name)}</span>
-    <span class="feature-tagline">${esc(notes.tagline)}</span>
-  </span>
-  <span class="feature-arrow">View app →</span>
-</a>`;
+  <h1>Building open source, private, Material-themed apps.</h1>
+  <p>Material Apps is an independent project. The apps are built with Kotlin and Jetpack Compose, work offline, and ask for as little as possible.</p>
+</section>`;
 
   return {
     path: "/",
     file: "index.html",
-    title: "Material Apps — small, private Android apps",
+    title: "Material Apps — open source, private Android apps",
     description: site.description,
     body,
     jsonLd: [

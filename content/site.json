@@ -1,6 +1,6 @@
 {
   "name": "Material Apps",
   "baseUrl": "https://material-apps.github.io",
-  "description": "Small, private Android apps built with Kotlin and Compose. No accounts, no analytics, no network. Just tools that stay on your device.",
+  "description": "An independent project building open source, private, Material-themed Android apps with Kotlin and Compose. No accounts, no analytics, no network.",
   "orgUrl": "https://github.com/material-apps"
 }
