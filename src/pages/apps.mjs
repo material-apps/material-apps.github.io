@@ -25,6 +25,9 @@ function appRow(app, release) {
         <code>${esc(release.sha256)}</code>
       </details>\n`
     : "";
+  const privacyAction = app.privacyUrl
+    ? `      <a class="text-link" href="${esc(app.privacyUrl)}">Privacy</a>\n`
+    : "";
 
   return `  <li class="app-row">
     <img class="app-icon" src="${esc(app.icon)}" alt="" width="56" height="56">
@@ -35,7 +38,7 @@ ${meta}
 ${checksum}    </div>
     <div class="app-actions">
 ${downloadAction}      <a class="text-link" href="${esc(app.sourceUrl)}" rel="noopener">Source</a>
-    </div>
+${privacyAction}    </div>
   </li>`;
 }
 

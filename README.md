@@ -3,7 +3,7 @@
 Static site for the Material Apps organization, published at
 <https://material-apps.github.io/>.
 
-The site has four content pages plus a 404. The header links to Apps and About.
+The site has five content pages plus a 404. The header links to Apps and About.
 The footer links to Privacy. There is no executable JavaScript, no cookies, no
 analytics, and no third-party runtime requests.
 
@@ -13,10 +13,12 @@ dependencies.
 ## Pages
 
 - `/` — organization intro and a Material Notes teaser.
-- `/apps/` — Material Notes only, with release details when a download exists.
+- `/apps/` — Material Notes only, with release details when a download exists,
+  plus Source and Privacy links.
 - `/about/` — the project, contact channels, and financial support links.
-- `/privacy/` — one organization-wide policy with website, Material Notes, and
-  app-specific sections.
+- `/privacy/` — the organization privacy hub: shared rules, website policy,
+  app policy links, contact, and changes.
+- `/privacy/material-notes/` — the Material Notes app policy.
 - `/404.html` — not found.
 
 ## Build and preview
@@ -31,11 +33,12 @@ python3 -m http.server -d dist 8123
 ```
 
 Then open <http://localhost:8123/>. The build writes `index.html`,
-`apps/index.html`, `about/index.html`, `privacy/index.html`, `404.html`,
-`styles.css`, the copied assets, `sitemap.xml`, `robots.txt`, and `.nojekyll`.
-`scripts/check.mjs` verifies the five pages, internal links, metadata, the apps
-page contents, the absence of executable scripts, the sitemap, and the output
-size.
+`apps/index.html`, `about/index.html`, `privacy/index.html`,
+`privacy/material-notes/index.html`, `404.html`, `styles.css`, the copied
+assets, `sitemap.xml`, `robots.txt`, and `.nojekyll`. The sitemap lists the five
+indexable pages. `scripts/check.mjs` verifies the six pages, internal links,
+metadata, the apps page contents, the privacy links, the absence of executable
+scripts, the sitemap, and the output size.
 
 ## Data
 
@@ -43,10 +46,11 @@ size.
 
 `content/apps.json` holds one entry per released app. Material Notes uses
 `slug`, `name`, `status: "released"`, `repo`, `tagline`, `android`, `icon`,
-`sourceUrl`, `releasesUrl`, and `pinnedRelease`.
+`sourceUrl`, `releasesUrl`, `privacyUrl`, and `pinnedRelease`.
 
 The home teaser needs only `slug`, `name`, `tagline`, and `icon`. The apps page
-maps over released apps and adds release metadata when a download is available.
+maps over released apps and adds release metadata when a download is available,
+plus Source and the per-app privacy link.
 
 `pinnedRelease` needs `tag`, `publishedAt`, `assetName`, `size`, and `sha256`.
 It is used when GitHub cannot be reached, or when the latest release has no APK

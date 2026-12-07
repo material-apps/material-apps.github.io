@@ -8,7 +8,7 @@ import { layout } from "./src/layout.mjs";
 import { homePage } from "./src/pages/home.mjs";
 import { appsPage } from "./src/pages/apps.mjs";
 import { aboutPage } from "./src/pages/about.mjs";
-import { privacyPage } from "./src/pages/privacy.mjs";
+import { privacyHubPage, materialNotesPrivacyPage } from "./src/pages/privacy.mjs";
 import { notFoundPage } from "./src/pages/notfound.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -147,7 +147,14 @@ for (const app of releasedApps) {
 const buildDate = new Date();
 const ctx = { site, apps, releases, buildDate };
 
-const pages = [homePage(ctx), appsPage(ctx), aboutPage(ctx), privacyPage(ctx), notFoundPage(ctx)];
+const pages = [
+  homePage(ctx),
+  appsPage(ctx),
+  aboutPage(ctx),
+  privacyHubPage(ctx),
+  materialNotesPrivacyPage(ctx),
+  notFoundPage(ctx)
+];
 
 await rm(distDir, { recursive: true, force: true });
 await mkdir(distDir, { recursive: true });

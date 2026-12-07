@@ -78,6 +78,7 @@ const expected = [
   "apps/index.html",
   "about/index.html",
   "privacy/index.html",
+  "privacy/material-notes/index.html",
   "404.html",
   "styles.css",
   "assets/fonts/OFL.txt",
@@ -109,12 +110,15 @@ const htmlRelative = htmlFiles
   .map((file) => path.relative(distDir, file).split(path.sep).join("/"))
   .sort();
 
-if (htmlRelative.join(",") !== "404.html,about/index.html,apps/index.html,index.html,privacy/index.html") {
+if (
+  htmlRelative.join(",") !==
+  "404.html,about/index.html,apps/index.html,index.html,privacy/index.html,privacy/material-notes/index.html"
+) {
   fail(
-    `Expected only 404.html, about/index.html, apps/index.html, index.html, and privacy/index.html, found: ${htmlRelative.join(", ") || "none"}`
+    `Expected only 404.html, about/index.html, apps/index.html, index.html, privacy/index.html, and privacy/material-notes/index.html, found: ${htmlRelative.join(", ") || "none"}`
   );
 } else {
-  pass("Exactly five HTML pages found");
+  pass("Exactly six HTML pages found");
 }
 
 const titles = new Map();
@@ -295,6 +299,9 @@ try {
   if (appsHtml.includes("Material Reader")) {
     fail("apps/index.html must not contain Material Reader");
   }
+  if (!appsHtml.includes('href="/privacy/material-notes/"')) {
+    fail("apps/index.html does not link to the Material Notes privacy policy");
+  }
   if (appsHtml.includes("Material Notes") && !appsHtml.includes("Material Reader")) {
     pass("Apps page lists Material Notes and not Material Reader");
   }
@@ -303,13 +310,30 @@ try {
 }
 
 try {
+  const privacyHubHtml = await readFile(path.join(distDir, "privacy", "index.html"), "utf8");
+  if (!privacyHubHtml.includes('href="/privacy/material-notes/"')) {
+    fail("privacy/index.html does not link to the Material Notes privacy policy");
+  } else {
+    pass("Privacy hub links to the Material Notes policy");
+  }
+} catch (error) {
+  fail(`privacy/index.html is unreadable: ${error.message}`);
+}
+
+try {
   const sitemap = await readFile(path.join(distDir, "sitemap.xml"), "utf8");
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  const expectedLocs = [`${baseUrl}/`, `${baseUrl}/apps/`, `${baseUrl}/about/`, `${baseUrl}/privacy/`];
+  const expectedLocs = [
+    `${baseUrl}/`,
+    `${baseUrl}/apps/`,
+    `${baseUrl}/about/`,
+    `${baseUrl}/privacy/`,
+    `${baseUrl}/privacy/material-notes/`
+  ];
   if (locs.length !== expectedLocs.length || expectedLocs.some((loc, index) => locs[index] !== loc)) {
     fail(`sitemap.xml must contain only ${expectedLocs.join(" and ")} (found: ${locs.join(", ") || "none"})`);
   } else {
-    pass("sitemap.xml contains only the home, apps, about, and privacy URLs");
+    pass("sitemap.xml contains only the home, apps, about, privacy, and Material Notes policy URLs");
   }
 } catch (error) {
   fail(`sitemap.xml is unreadable: ${error.message}`);

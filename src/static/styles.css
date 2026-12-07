@@ -172,6 +172,10 @@ a:hover {
   text-underline-offset: 2px;
 }
 
+.prose .feature {
+  text-decoration: none;
+}
+
 .link-list {
   margin: 16px 0 0;
   border-top: 1px solid var(--hairline);
