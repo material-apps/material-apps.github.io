@@ -388,6 +388,19 @@ a:hover {
 }
 
 @media (max-width: 560px) {
+  .header-inner {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 0;
+    padding-top: 6px;
+    padding-bottom: 4px;
+  }
+
+  .site-nav {
+    width: 100%;
+    gap: 16px;
+  }
+
   .feature {
     grid-template-columns: 48px minmax(0, 1fr);
     gap: 4px 16px;

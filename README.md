@@ -3,9 +3,9 @@
 Static site for the Material Apps organization, published at
 <https://material-apps.github.io/>.
 
-The site has five content pages plus a 404. The header links to Apps and About.
-The footer links to Privacy. There is no executable JavaScript, no cookies, no
-analytics, and no third-party runtime requests.
+The site has five content pages plus a 404. The header links to Apps, Privacy,
+and About. There is no executable JavaScript, no cookies, no analytics, and no
+third-party runtime requests.
 
 `build.mjs` uses Node built-ins only: no framework, no package manager, no npm
 dependencies.
