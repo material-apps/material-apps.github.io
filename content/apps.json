@@ -12,11 +12,11 @@
       "releasesUrl": "https://github.com/material-apps/material-notes/releases",
       "privacyUrl": "/privacy/material-notes/",
       "pinnedRelease": {
-        "tag": "v0.1.65",
-        "publishedAt": "2026-12-07T10:57:36Z",
+        "tag": "v1.0.0",
+        "publishedAt": "2026-12-16T06:45:12Z",
         "assetName": "app-release.apk",
-        "size": 2448374,
-        "sha256": "900fcdd8dccc0e345bc5d5c4382c1c349dd5fd3caac910feaecd55f792ce6321"
+        "size": 2782054,
+        "sha256": "43f0767d3ef746ea05984d903949aacbb216eba9d9a0d3e665ab866c5c87a815"
       }
     }
   ]
