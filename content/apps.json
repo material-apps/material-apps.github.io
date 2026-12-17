@@ -13,10 +13,10 @@
       "privacyUrl": "/privacy/material-notes/",
       "pinnedRelease": {
         "tag": "v1.0.0",
-        "publishedAt": "2026-12-17T11:56:32Z",
+        "publishedAt": "2026-12-17T14:41:19Z",
         "assetName": "app-release.apk",
-        "size": 4087786,
-        "sha256": "31a02d60c846f41b917a3a5782c9b86a2e34f20fe17156aee7fb38e12452f190"
+        "size": 3228394,
+        "sha256": "79e2f0084fb047936471095c79b96d911183148b1b828bd88c780f1ef98f14d8"
       }
     }
   ]
