@@ -55,7 +55,7 @@ export function materialNotesPrivacyPage(ctx) {
   <p>Material Notes requests no Android permissions, including no internet access.</p>
 
   <h2>Storage</h2>
-  <p>Notes and attached photos are stored in the app's private storage on your device. Android backup is off by default. Deleted notes and their photos stay in the app's Bin on your device until the auto-delete period you choose (off, or 7, 14, 30, or 60 days) or you empty the Bin. Uninstalling the app removes only its private data, not files you exported.</p>
+  <p>Notes and attached photos are stored in the app's private storage on your device. Android backup is disabled. Deleted notes and their photos stay in the app's Bin on your device until the auto-delete period you choose (off, or 7, 14, 30, or 60 days) or you empty the Bin. Uninstalling the app removes only its private data, not files you exported.</p>
   <p>Export and import use the system file picker, and files you export are written where you choose and are not uploaded anywhere. Export is manual; optional Auto backup is off by default and, when enabled, writes the same ZIP to a file you choose once a day when you open the app. Exported files are unencrypted ZIP archives containing your notes, labels, and attached photos, so anyone who can access an exported file can read it. Keep exported files safe. The app cannot remove or control copies once exported.</p>
 
   <h2>Network and third parties</h2>
