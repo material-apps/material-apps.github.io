@@ -45,7 +45,7 @@ export function materialNotesPrivacyPage(ctx) {
 </section>
 
 <article class="prose">
-  <p class="page-meta">Effective December 20, 2026</p>
+  <p class="page-meta">Effective December 21, 2026</p>
   <p>This policy covers the Material Notes Android app (package <code>com.materialapps.notes</code>). It does not cover this website; see the <a href="/privacy/">Material Apps privacy page</a>.</p>
 
   <h2>Data collected</h2>
@@ -56,7 +56,7 @@ export function materialNotesPrivacyPage(ctx) {
 
   <h2>Storage</h2>
   <p>Notes and attached photos are stored in the app's private storage on your device. Android backup is disabled. Deleted notes and their photos stay in the app's Bin on your device until the auto-delete period you choose (off, or 7, 14, 30, or 60 days) or you empty the Bin. Uninstalling the app removes only its private data, not files you exported.</p>
-  <p>Export and import use the system file picker, and files you export are written where you choose and are not uploaded anywhere. Export is manual; optional Auto backup is off by default and, when enabled, writes the same ZIP to a file you choose once a day when you open the app. Exported files are unencrypted ZIP archives containing your notes, labels, and attached photos, so anyone who can access an exported file can read it. Keep exported files safe. The app cannot remove or control copies once exported.</p>
+  <p>Export and import are manual through the system file picker. Files you export are written where you choose and are not uploaded anywhere. Exported files are unencrypted ZIP archives containing your notes, labels, and attached photos, so anyone who can access an exported file can read it. Keep exported files safe. The app cannot remove or control copies once exported.</p>
 
   <h2>Network and third parties</h2>
   <p>The app itself makes no network requests and shares no data with third parties. Links you tap in the app, such as to this policy, GitHub, support, email, or social, open in your browser or another external app and are handled under their own policies. If you download the APK from GitHub, GitHub handles that request under its own policy.</p>
