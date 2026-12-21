@@ -68,6 +68,7 @@ async function resolveRelease(app) {
     const apks = assets.filter((asset) => /\.apk$/i.test(asset.name));
     const asset =
       apks.find((item) => item.name.endsWith("-latest.apk")) ||
+      apks.find((item) => item.name === "material-notes.apk") ||
       apks.find((item) => item.name === "app-release.apk") ||
       apks[0];
     if (!asset) throw new Error("latest release has no APK asset");

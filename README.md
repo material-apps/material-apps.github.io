@@ -59,7 +59,8 @@ asset, and only if the pinned APK still exists.
 ## Release refresh and fallback
 
 Every build asks GitHub for the latest release of each released app. It prefers
-a `-latest.apk` asset, then `app-release.apk`, then the first `.apk`. The APK is
+a `-latest.apk` asset, then `material-notes.apk`, then `app-release.apk`
+(legacy), then the first `.apk`. The APK is
 downloaded so its real byte length and SHA-256 are shown on the apps page.
 
 The download always points at the exact tagged asset:
